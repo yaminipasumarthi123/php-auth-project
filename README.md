@@ -13,7 +13,7 @@ Establish the development environment and implement basic user registration and 
 
 ## Technologies Used
 - PHP 8.2
-- MySQL (MariaDB)
+- MySQL 
 - MySQLi
 - XAMPP (Apache + MySQL)
 - HTML
@@ -55,6 +55,8 @@ CREATE TABLE users (
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    phone VARCHAR(15),
+    address TEXT
 );
 ```
 
@@ -71,8 +73,43 @@ CREATE TABLE users (
 - Secure password storage using PHP `password_hash()`
 - Session-based authentication
 
----
 
-## Deliverables
-- Basic PHP-MySQLi connection code
-- User registration and login pages with screenshots
+
+
+## Task 2 - Implementing CRUD Operations
+**Timeline:** 6 Days
+
+### Objective
+Develop CRUD functionality for managing user data.
+
+### What is CRUD?
+| Letter | Meaning | File |
+|--------|---------|------|
+| C | Create | register.php |
+| R | Read | manage_users.php |
+| U | Update | edit_user.php |
+| D | Delete | delete_user.php |
+
+### Steps Completed
+- Extended registration form with phone and address fields
+- Built manage_users.php to display all users in table format
+- Implemented Edit button with edit_user.php for updating user info
+- Implemented Delete button with delete_user.php for removing users
+
+### Updated Project Structure
+internship/
+├── config.php         # Database connection
+├── register.php       # User registration (Create)
+├── login.php          # User login
+├── dashboard.php      # After login page
+├── logout.php         # Logout and destroy session
+├── manage_users.php   # Display all users (Read)
+├── edit_user.php      # Update user details (Update)
+├── delete_user.php    # Delete a user (Delete)
+└── README.md          # Project documentation
+### Features
+- Display all users in a table format
+- Edit any user details
+- Delete any user with confirmation
+- Extended user profile with phone and address
+- Protected pages with session authentication
