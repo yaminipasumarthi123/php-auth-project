@@ -1,4 +1,5 @@
 <?php
+//Delete operation
 session_start();
 include 'config.php';
 
